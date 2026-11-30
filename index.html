@@ -1,4 +1,926 @@
-<!DOCTYPE html>
+<!DOCTYPE html<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AFS PRIME — Hub de Contacto y Cotizaciones</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script>
+    // Configuración de colores y tipografía de marca para Tailwind CSS
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              red: '#ff2a3b',
+              crimson: '#c8102e',
+              surface: '#111115',
+              card: 'rgba(20, 20, 26, 0.82)',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base del lienzo y prevención de desbordamiento horizontal */
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      overflow-x: hidden;
+      background-color: #09090c;
+      color: #f4f4f6;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    /* Fondo atmosférico con destellos sutiles en rojo y carbón */
+    .ambient-backdrop {
+      background:
+        radial-gradient(circle at 50% 6%, rgba(255, 42, 59, 0.18), transparent 46%),
+        radial-gradient(circle at 15% 75%, rgba(200, 16, 46, 0.12), transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(255, 42, 59, 0.1), transparent 45%),
+        #09090c;
+    }
+
+    /* Canvas de partículas y elementos audiovisuales flotantes */
+    #ambient-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Animación tipo visor de enfoque para el título AFS PRIME */
+    @keyframes viewfinderLock {
+      0%, 100% {
+        transform: scale(0.985);
+        box-shadow:
+          inset 10px 0 0 -8px rgba(255, 42, 59, 0.35),
+          inset -10px 0 0 -8px rgba(255, 42, 59, 0.35),
+          0 0 16px rgba(255, 42, 59, 0.16);
+      }
+      50% {
+        transform: scale(1.015);
+        box-shadow:
+          inset 14px 0 0 -11px rgba(255, 42, 59, 0.85),
+          inset -14px 0 0 -11px rgba(255, 42, 59, 0.85),
+          0 0 28px rgba(255, 42, 59, 0.42);
+      }
+    }
+
+    /* Degradado animado para la palabra PRIME */
+    @keyframes primeGradientFlow {
+      0%, 100% {
+        background-position: 0% 50%;
+        filter: drop-shadow(0 0 10px rgba(255, 42, 59, 0.42));
+      }
+      50% {
+        background-position: 100% 50%;
+        filter: drop-shadow(0 0 20px rgba(255, 42, 59, 0.8));
+      }
+    }
+
+    .animate-brand-motion {
+      position: relative;
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 16px;
+      animation: viewfinderLock 3.6s ease-in-out infinite;
+    }
+
+    .prime-accent-glow {
+      display: inline-block;
+      background: linear-gradient(120deg, #ff2a3b 0%, #ff8a93 45%, #c8102e 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: primeGradientFlow 3.4s ease-in-out infinite;
+    }
+
+    /* Tarjetas interactivas de acción */
+    .hub-action-card {
+      background: rgba(18, 18, 24, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .hub-action-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 42, 59, 0.45);
+      box-shadow: 0 12px 28px -10px rgba(255, 42, 59, 0.28);
+    }
+
+    /* Estado activo cuando el usuario selecciona o toca un recuadro */
+    .hub-action-card.is-selected {
+      background: linear-gradient(135deg, rgba(255, 42, 59, 0.94) 0%, rgba(176, 14, 38, 0.96) 100%);
+      border-color: rgba(255, 168, 175, 0.75);
+      box-shadow: 0 14px 32px -8px rgba(255, 42, 59, 0.55);
+      color: #ffffff;
+    }
+
+    .hub-action-card.is-selected .card-subtitle {
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .hub-action-card.is-selected .card-icon-badge {
+      background-color: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+    }
+
+    .hub-action-card.is-selected .card-chevron {
+      color: #ffffff;
+      transform: translateX(3px);
+    }
+
+    .card-chevron {
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    /* Pestañas del catálogo */
+    .catalog-tab.is-active {
+      background: linear-gradient(135deg, #ff2a3b 0%, #c8102e 100%);
+      color: #ffffff;
+      border-color: rgba(255, 168, 175, 0.5);
+      box-shadow: 0 8px 20px -6px rgba(255, 42, 59, 0.5);
+    }
+
+    /* Animación del toast flotante */
+    @keyframes toastPop {
+      0% { opacity: 0; transform: translate(-50%, 12px); }
+      15% { opacity: 1; transform: translate(-50%, 0); }
+      85% { opacity: 1; transform: translate(-50%, 0); }
+      100% { opacity: 0; transform: translate(-50%, 8px); }
+    }
+
+    .toast-visible {
+      display: flex !important;
+      animation: toastPop 2.8s ease forwards;
+    }
+  </style>
+</head>
+<body class="ambient-backdrop relative min-h-screen w-full flex flex-col items-center justify-between px-4 py-7 sm:py-10 selection:bg-brand-red selection:text-white">
+  <!-- Lienzo de partículas y siluetas de producción audiovisual -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- Contenedor principal centrado y adaptable -->
+  <main class="relative z-10 w-full max-w-md mx-auto flex flex-col gap-5">
+    <!-- Encabezado de marca y eslogan -->
+    <header class="text-center flex flex-col items-center gap-2.5 pt-1">
+      <h1 class="animate-brand-motion text-4xl sm:text-5xl font-black tracking-tight text-white select-none">
+        AFS <span class="prime-accent-glow">PRIME</span>
+      </h1>
+      <p id="brand-slogan" class="text-sm sm:text-base font-medium text-zinc-300 tracking-wide max-w-xs">
+        Te capturamos en tu mejor momento
+      </p>
+      <p class="text-xs text-zinc-400 max-w-xs leading-relaxed">
+        Elige un apartado para escribirnos, revisar paquetes o guardar nuestro contacto.
+      </p>
+    </header>
+
+    <!-- Acciones principales -->
+    <section aria-label="Acciones principales" class="flex flex-col gap-3">
+      <!-- WhatsApp Directo -->
+      <a
+        id="whatsapp-link"
+        href="https://wa.me/5215525733135?text=Hola%20AFS%20PRIME%2C%20me%20gustar%C3%ADa%20solicitar%20informaci%C3%B3n%20y%20cotizaci%C3%B3n."
+        target="_blank"
+        rel="noopener noreferrer"
+        data-selectable="true"
+        class="hub-action-card is-selected rounded-2xl p-4 flex items-center justify-between gap-3.5 cursor-pointer"
+      >
+        <div class="flex items-center gap-3.5 min-w-0">
+          <span class="card-icon-badge w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-400/25 text-emerald-400 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M20.52 3.48A11.82 11.82 0 0012.04 0C5.46 0 .1 5.36.1 11.94c0 2.1.55 4.16 1.6 5.97L0 24l6.26-1.64a11.9 11.9 0 005.78 1.47h.01c6.58 0 11.94-5.36 11.94-11.94 0-3.19-1.24-6.19-3.48-8.41zm-8.47 18.33h-.01a9.9 9.9 0 01-5.05-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.88 9.88 0 01-1.52-5.26c0-5.47 4.45-9.92 9.93-9.92 2.65 0 5.14 1.03 7.01 2.9a9.86 9.86 0 012.9 7.02c0 5.47-4.45 9.92-9.93 9.92zm5.44-7.43c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z" />
+            </svg>
+          </span>
+          <div class="min-w-0">
+            <p class="font-bold text-base leading-snug truncate">WhatsApp Directo</p>
+            <p class="card-subtitle text-xs text-zinc-400 truncate">Cotiza fechas, horarios y paquetes al instante</p>
+          </div>
+        </div>
+        <svg class="card-chevron w-5 h-5 text-zinc-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+      </a>
+
+      <!-- Catálogo de Precios -->
+      <button
+        id="open-catalog-btn"
+        type="button"
+        data-selectable="true"
+        class="hub-action-card rounded-2xl p-4 flex items-center justify-between gap-3.5 text-left w-full cursor-pointer"
+      >
+        <div class="flex items-center gap-3.5 min-w-0">
+          <span class="card-icon-badge w-11 h-11 rounded-xl bg-brand-red/15 border border-brand-red/30 text-brand-red flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+          </span>
+          <div class="min-w-0">
+            <p class="font-bold text-base leading-snug truncate">Catálogo de Precios</p>
+            <p class="card-subtitle text-xs text-zinc-400 truncate">Imagen institucional y cobertura de eventos</p>
+          </div>
+        </div>
+        <svg class="card-chevron w-5 h-5 text-zinc-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+
+      <!-- Instagram -->
+      <a
+        id="instagram-link"
+        href="https://www.instagram.com/afs_prime?utm_source=ig_web_button_share_sheet&avpt=ZDNlZDc0MzIxNw=="
+        target="_blank"
+        rel="noopener noreferrer"
+        data-selectable="true"
+        class="hub-action-card rounded-2xl p-4 flex items-center justify-between gap-3.5 cursor-pointer"
+      >
+        <div class="flex items-center gap-3.5 min-w-0">
+          <span class="card-icon-badge w-11 h-11 rounded-xl bg-pink-500/15 border border-pink-400/25 text-pink-400 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="2.5" y="2.5" width="19" height="19" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+            </svg>
+          </span>
+          <div class="min-w-0">
+            <p class="font-bold text-base leading-snug truncate">Instagram</p>
+            <p id="instagram-handle-label" class="card-subtitle text-xs text-zinc-400 truncate">@afs_prime · Portafolio y recientes</p>
+          </div>
+        </div>
+        <svg class="card-chevron w-5 h-5 text-zinc-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+      </a>
+    </section>
+
+    <!-- Acciones rápidas auxiliares -->
+    <section aria-label="Contacto rápido" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <!-- Llamar ahora -->
+      <a
+        id="call-link"
+        href="tel:+525525733135"
+        data-selectable="true"
+        class="hub-action-card rounded-2xl p-3.5 flex items-center gap-3 cursor-pointer"
+      >
+        <span class="card-icon-badge w-10 h-10 rounded-xl bg-white/10 border border-white/10 text-zinc-100 flex items-center justify-center shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+          </svg>
+        </span>
+        <div class="min-w-0">
+          <p class="font-semibold text-sm leading-tight truncate">Llamar ahora</p>
+          <p id="phone-display" class="card-subtitle text-[11px] text-zinc-400 truncate">+52 55 2573 3135</p>
+        </div>
+      </a>
+
+      <!-- Guardar contacto (vCard) -->
+      <button
+        id="save-contact-btn"
+        type="button"
+        data-selectable="true"
+        class="hub-action-card rounded-2xl p-3.5 flex items-center gap-3 text-left w-full cursor-pointer"
+      >
+        <span class="card-icon-badge w-10 h-10 rounded-xl bg-white/10 border border-white/10 text-zinc-100 flex items-center justify-center shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+          </svg>
+        </span>
+        <div class="min-w-0">
+          <p class="font-semibold text-sm leading-tight truncate">Guardar contacto</p>
+        </div>
+      </button>
+    </section>
+  </main>
+
+  <!-- Pie de página sobrio -->
+  <footer class="relative z-10 w-full max-w-md mx-auto pt-8 text-center">
+    <p id="coverage-footer" class="text-[11px] text-zinc-500">
+      AFS PRIME · Cobertura a domicilio y locaciones
+    </p>
+  </footer>
+
+  <!-- Modal de Catálogo de Precios -->
+  <div
+    id="catalog-modal"
+    class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="catalog-title"
+  >
+    <div class="w-full max-w-lg rounded-3xl bg-[#121218] border border-white/10 shadow-2xl overflow-hidden flex flex-col max-h-[88vh]">
+      <!-- Cabecera del modal -->
+      <div class="flex items-center justify-between px-5 py-4 border-b border-white/10">
+        <div>
+          <h2 id="catalog-title" class="text-lg font-extrabold text-white">Catálogo de Precios</h2>
+          <p class="text-xs text-zinc-400">Precios orientativos sujetos a ubicación y duración</p>
+        </div>
+        <button
+          id="close-catalog-btn"
+          type="button"
+          aria-label="Cerrar catálogo"
+          class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/10 text-zinc-300 flex items-center justify-center transition cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Pestañas de categoría -->
+      <div class="grid grid-cols-2 gap-2 p-4 pb-2">
+        <button
+          id="tab-institucional"
+          type="button"
+          class="catalog-tab is-active rounded-xl py-2.5 px-3 text-xs sm:text-sm font-bold border border-white/10 transition cursor-pointer"
+        >
+          Imagen Institucional
+        </button>
+        <button
+          id="tab-eventos"
+          type="button"
+          class="catalog-tab rounded-xl py-2.5 px-3 text-xs sm:text-sm font-bold bg-white/5 text-zinc-300 border border-white/10 transition cursor-pointer"
+        >
+          Eventos Sociales
+        </button>
+      </div>
+
+      <!-- Listado dinámico de paquetes -->
+      <div id="catalog-list" class="p-4 pt-2 overflow-y-auto flex flex-col gap-3"></div>
+    </div>
+  </div>
+
+  <!-- Modal de Datos de Prueba -->
+  <div
+    id="settings-modal"
+    class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="settings-title"
+  >
+    <div class="w-full max-w-md rounded-3xl bg-[#121218] border border-white/10 shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-white/10">
+        <div>
+          <h2 id="settings-title" class="text-base font-extrabold text-white">Datos de contacto y prueba</h2>
+          <p class="text-xs text-zinc-400">Personaliza al instante para probar enlaces y vCard</p>
+        </div>
+        <button
+          id="close-settings-btn"
+          type="button"
+          aria-label="Cerrar configuración"
+          class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/10 text-zinc-300 flex items-center justify-center transition cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="settings-form" class="p-5 flex flex-col gap-3.5 text-sm">
+        <div>
+          <label for="input-phone" class="block text-xs font-semibold text-zinc-300 mb-1">Teléfono / WhatsApp (con lada)</label>
+          <input id="input-phone" type="text" class="w-full rounded-xl bg-black/40 border border-white/15 px-3.5 py-2 text-white focus:outline-none focus:border-brand-red" />
+        </div>
+        <div>
+          <label for="input-instagram" class="block text-xs font-semibold text-zinc-300 mb-1">Usuario de Instagram (sin @)</label>
+          <input id="input-instagram" type="text" class="w-full rounded-xl bg-black/40 border border-white/15 px-3.5 py-2 text-white focus:outline-none focus:border-brand-red" />
+        </div>
+        <div>
+          <label for="input-slogan" class="block text-xs font-semibold text-zinc-300 mb-1">Eslogan</label>
+          <input id="input-slogan" type="text" class="w-full rounded-xl bg-black/40 border border-white/15 px-3.5 py-2 text-white focus:outline-none focus:border-brand-red" />
+        </div>
+        <div>
+          <label for="input-coverage" class="block text-xs font-semibold text-zinc-300 mb-1">Zona de cobertura</label>
+          <input id="input-coverage" type="text" class="w-full rounded-xl bg-black/40 border border-white/15 px-3.5 py-2 text-white focus:outline-none focus:border-brand-red" />
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button
+            type="button"
+            id="reset-settings-btn"
+            class="rounded-xl px-4 py-2 text-xs font-semibold text-zinc-300 bg-white/5 hover:bg-white/10 transition cursor-pointer"
+          >
+            Restablecer
+          </button>
+          <button
+            type="submit"
+            class="rounded-xl px-5 py-2 text-xs font-bold text-white bg-brand-red hover:bg-brand-crimson transition cursor-pointer"
+          >
+            Aplicar cambios
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Aviso flotante (toast) -->
+  <div
+    id="toast-banner"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 rounded-full bg-zinc-900/95 border border-brand-red/50 px-4 py-2.5 text-xs font-semibold text-white shadow-xl"
+    role="status"
+    aria-live="polite"
+  >
+    <span class="w-2 h-2 rounded-full bg-brand-red"></span>
+    <span id="toast-message">Acción realizada</span>
+  </div>
+
+  <script>
+    // Estado central de configuración del hub con datos reales de AFS PRIME
+    const DEFAULT_CONFIG = {
+      brandName: 'AFS PRIME',
+      slogan: 'Te capturamos en tu mejor momento',
+      phoneRaw: '5215525733135',
+      phoneDisplay: '+52 55 2573 3135',
+      instagram: 'afs_prime',
+      instagramUrl: 'https://www.instagram.com/afs_prime?utm_source=ig_web_button_share_sheet&avpt=ZDNlZDc0MzIxNw==',
+      coverage: 'Cobertura a domicilio y locaciones',
+      email: '',
+    };
+
+    let hubConfig = { ...DEFAULT_CONFIG };
+
+    // Catálogo oficial extraído de las tarifas de Imagen Digital Institucional y Eventos Sociales
+    const CATALOG_PACKAGES = {
+      institucional: [
+        {
+          name: 'AFS PRESENCIA',
+          badge: '',
+          price: '$3,000 / mensual',
+          summary: 'Administración de redes sociales, diseño y publicación de contenido, fotografía y video cuando sea necesario, cobertura de actividades escolares pequeñas, edición de fotografías, reels y videos para redes, planeación del contenido y mantenimiento de identidad visual.',
+          waText: 'Hola AFS PRIME, me gustaría solicitar información sobre el paquete institucional AFS PRESENCIA ($3,000/mensual).',
+        },
+        {
+          name: 'AFS INSTITUCIONAL',
+          badge: 'El más popular',
+          price: '$4,500 / mensual',
+          summary: 'Gestión de redes, creación de contenido, fotografía, video, cobertura de convivios y actividades escolares, reels, historias, edición de foto y video, diseño de publicaciones, planeación mensual y trabajo en conjunto con alumnos.',
+          waText: 'Hola AFS PRIME, me gustaría solicitar información sobre el paquete AFS INSTITUCIONAL ($4,500/mensual).',
+        },
+        {
+          name: 'AFS INSTITUCIONAL PRO',
+          badge: '',
+          price: '$6,000 / mensual',
+          summary: 'Todo lo del paquete Institucional, mayor producción audiovisual, cobertura de eventos importantes, mayor cantidad de video, contenido vertical, sesiones fotográficas institucionales, tomas especiales, planeación de campañas, contenido para fechas importantes y mayor disponibilidad durante el mes.',
+          waText: 'Hola AFS PRIME, me gustaría solicitar información sobre el paquete AFS INSTITUCIONAL PRO ($6,000/mensual).',
+        },
+      ],
+      eventos: [
+        {
+          name: 'AFS PIONERO',
+          badge: '',
+          price: '$2,000',
+          summary: 'Ideal para celebraciones íntimas que buscan un recuerdo profesional y accesible. Incluye cobertura fotográfica y/o de video del evento, registro de los momentos principales, edición del material y USB con estuche personalizado. (No incluye impresiones fotográficas, fotografías enmarcadas, servicios adicionales de producción ni contenido especial para redes sociales).',
+          waText: 'Hola AFS PRIME, me gustaría cotizar el paquete de eventos sociales AFS PIONERO ($2,000).',
+        },
+        {
+          name: 'AFS COMPLETO',
+          badge: 'El más popular',
+          price: '$4,500',
+          summary: 'La experiencia ideal para guardar cada momento y revivirlo una y otra vez. Incluye cobertura fotográfica y de video, sesiones fotográficas, video resumen de 3–5 minutos, 1 reel para redes sociales, 1 fotografía en bastidor de 16×20" y USB con estuche personalizado. ¡Tú eliges cómo recordarlo y personaliza tu paquete!',
+          waText: 'Hola AFS PRIME, me gustaría cotizar el paquete de eventos sociales AFS COMPLETO ($4,500).',
+        },
+        {
+          name: 'AFS PREMIUM',
+          badge: '',
+          price: '$8,500',
+          summary: 'El recuerdo más perfeccionado y emotivo para mantener tu día siempre vivo. Incluye cobertura fotográfica y de video, mayor producción audiovisual, 2 reels o contenidos verticales para redes sociales, video resumen de 4–6 minutos, sesiones fotográficas, tomas especiales, 1 fotografía en bastidor de 16×20", Photobook Profesional de Tapa Dura de 10×15" y USB con estuche personalizado.',
+          waText: 'Hola AFS PRIME, me gustaría cotizar el paquete de eventos sociales AFS PREMIUM ($8,500).',
+        },
+      ],
+    };
+
+    // Muestra un aviso breve sin usar alert()
+    function showToast(message) {
+      const toast = document.getElementById('toast-banner');
+      const label = document.getElementById('toast-message');
+      if (!toast || !label) return;
+      label.textContent = message;
+      toast.classList.remove('toast-visible');
+      void toast.offsetWidth;
+      toast.classList.add('toast-visible');
+    }
+
+    // Marca visualmente el recuadro seleccionado por el usuario
+    function setActiveHubItem(selectedEl) {
+      if (!selectedEl) return;
+      const cards = document.querySelectorAll('[data-selectable="true"]');
+      cards.forEach((card) => card.classList.remove('is-selected'));
+      selectedEl.classList.add('is-selected');
+    }
+
+    // Sincroniza los enlaces y textos visibles con hubConfig
+    function applyConfigToUI() {
+      try {
+        const cleanDigits = (hubConfig.phoneRaw || '').replace(/\D/g, '') || '5215525733135';
+        const cleanIg = (hubConfig.instagram || 'afs_prime').replace(/^@/, '').trim() || 'afs_prime';
+        const igProfileUrl = hubConfig.instagramUrl || `https://www.instagram.com/${encodeURIComponent(cleanIg)}`;
+
+        const sloganEl = document.getElementById('brand-slogan');
+        const igLink = document.getElementById('instagram-link');
+        const igLabel = document.getElementById('instagram-handle-label');
+        const callLink = document.getElementById('call-link');
+        const phoneDisplayEl = document.getElementById('phone-display');
+        const coverageEl = document.getElementById('coverage-footer');
+        const waLink = document.getElementById('whatsapp-link');
+
+        if (sloganEl) sloganEl.textContent = hubConfig.slogan || DEFAULT_CONFIG.slogan;
+        if (igLink) igLink.href = igProfileUrl;
+        if (igLabel) igLabel.textContent = `@${cleanIg} · Portafolio y recientes`;
+        if (callLink) callLink.href = `tel:+${cleanDigits}`;
+        if (phoneDisplayEl) phoneDisplayEl.textContent = hubConfig.phoneDisplay || `+${cleanDigits}`;
+        if (coverageEl) {
+          coverageEl.textContent = `${hubConfig.brandName} · ${hubConfig.coverage || DEFAULT_CONFIG.coverage}`;
+        }
+        if (waLink) {
+          const msg = encodeURIComponent('Hola AFS PRIME, me gustaría solicitar información y cotización.');
+          waLink.href = `https://wa.me/${cleanDigits}?text=${msg}`;
+        }
+      } catch (err) {
+        console.error('Error al actualizar datos en la interfaz:', err);
+      }
+    }
+
+    // Genera y descarga un archivo de contacto estándar (.vcf)
+    function downloadVCard() {
+      try {
+        const cleanDigits = (hubConfig.phoneRaw || '').replace(/\D/g, '');
+        const cleanIg = (hubConfig.instagram || 'afs_prime').replace(/^@/, '').trim();
+        const igProfileUrl = hubConfig.instagramUrl || `https://www.instagram.com/${cleanIg}`;
+        const vcardLines = [
+          'BEGIN:VCARD',
+          'VERSION:3.0',
+          `N:${hubConfig.brandName};;;;`,
+          `FN:${hubConfig.brandName}`,
+          `ORG:${hubConfig.brandName}`,
+          `TITLE:${hubConfig.slogan}`,
+          ...(cleanDigits ? [`TEL;TYPE=CELL,VOICE:+${cleanDigits}`] : []),
+          ...(hubConfig.email ? [`EMAIL;TYPE=PREF,INTERNET:${hubConfig.email}`] : []),
+          `URL:${igProfileUrl}`,
+          `NOTE:${hubConfig.coverage}`,
+          'END:VCARD',
+        ].join('\r\n');
+
+        const blob = new Blob([vcardLines], { type: 'text/vcard;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'AFS-PRIME.vcf';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+        showToast('Contacto AFS PRIME listo para guardar');
+      } catch (err) {
+        console.error('Error al generar vCard:', err);
+        showToast('No se pudo generar el contacto');
+      }
+    }
+
+    // Renderiza los paquetes de la pestaña activa dentro del modal de catálogo
+    function renderCatalogCategory(category) {
+      const listEl = document.getElementById('catalog-list');
+      if (!listEl) return;
+      const items = CATALOG_PACKAGES[category] || CATALOG_PACKAGES.institucional;
+      const cleanDigits = (hubConfig.phoneRaw || '5215525733135').replace(/\D/g, '');
+
+      listEl.innerHTML = items
+        .map((pkg) => {
+          const waHref = `https://wa.me/${cleanDigits}?text=${encodeURIComponent(pkg.waText)}`;
+          const badgeHtml = pkg.badge
+            ? `<span class="inline-block w-fit rounded-full bg-brand-red px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white mb-1">${pkg.badge}</span>`
+            : '';
+          return `
+            <article class="rounded-2xl bg-white/[0.03] border border-white/10 p-4 flex flex-col gap-2">
+              ${badgeHtml}
+              <div class="flex items-start justify-between gap-3">
+                <h3 class="font-bold text-sm sm:text-base text-white leading-snug">${pkg.name}</h3>
+                <span class="shrink-0 rounded-lg bg-brand-red/15 border border-brand-red/30 px-2.5 py-1 text-xs font-extrabold text-brand-red">
+                  ${pkg.price}
+                </span>
+              </div>
+              <p class="text-xs text-zinc-400 leading-relaxed">${pkg.summary}</p>
+              <div class="pt-1">
+                <a
+                  href="${waHref}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 rounded-xl bg-white/10 hover:bg-brand-red text-white text-xs font-semibold px-3.5 py-2 transition"
+                >
+                  <span>Cotizar este paquete</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                  </svg>
+                </a>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    // Controles de modales
+    function openCatalog() {
+      const modal = document.getElementById('catalog-modal');
+      if (!modal) return;
+      renderCatalogCategory('institucional');
+      setCatalogTab('institucional');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCatalog() {
+      const modal = document.getElementById('catalog-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function setCatalogTab(tabKey) {
+      const tabInst = document.getElementById('tab-institucional');
+      const tabEv = document.getElementById('tab-eventos');
+      if (!tabInst || !tabEv) return;
+
+      if (tabKey === 'institucional') {
+        tabInst.classList.add('is-active');
+        tabInst.classList.remove('bg-white/5', 'text-zinc-300');
+        tabEv.classList.remove('is-active');
+        tabEv.classList.add('bg-white/5', 'text-zinc-300');
+      } else {
+        tabEv.classList.add('is-active');
+        tabEv.classList.remove('bg-white/5', 'text-zinc-300');
+        tabInst.classList.remove('is-active');
+        tabInst.classList.add('bg-white/5', 'text-zinc-300');
+      }
+      renderCatalogCategory(tabKey);
+    }
+
+    function openSettings() {
+      const modal = document.getElementById('settings-modal');
+      if (!modal) return;
+      document.getElementById('input-phone').value = hubConfig.phoneDisplay || '';
+      document.getElementById('input-instagram').value = hubConfig.instagram || '';
+      document.getElementById('input-slogan').value = hubConfig.slogan || '';
+      document.getElementById('input-coverage').value = hubConfig.coverage || '';
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSettings() {
+      const modal = document.getElementById('settings-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Partículas luminosas y siluetas de cámara, lente, diafragma y claqueta
+    function initAmbientParticles() {
+      const canvas = document.getElementById('ambient-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      let width = 0;
+      let height = 0;
+      let particles = [];
+
+      const GLYPH_TYPES = ['dot', 'camera', 'lens', 'aperture', 'clapper'];
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function createParticles() {
+        const isSmallScreen = width < 640;
+        const total = isSmallScreen ? 44 : 68;
+        particles = Array.from({ length: total }, (_, idx) => {
+          const isGlyph = idx % 3 === 0;
+          const glyphType = isGlyph
+            ? GLYPH_TYPES[1 + (idx % (GLYPH_TYPES.length - 1))]
+            : 'dot';
+          const isRed = idx % 4 !== 0;
+
+          return {
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.42,
+            vy: (Math.random() - 0.5) * 0.42 - 0.08,
+            size: isGlyph
+              ? (isSmallScreen ? 15 : 18) + Math.random() * 10
+              : 2.2 + Math.random() * 3.4,
+            alpha: isGlyph
+              ? 0.24 + Math.random() * 0.22
+              : 0.35 + Math.random() * 0.4,
+            phase: Math.random() * Math.PI * 2,
+            spin: (Math.random() - 0.5) * 0.006,
+            angle: (Math.random() - 0.5) * 0.35,
+            glyphType,
+            color: isRed ? '255, 42, 59' : '244, 244, 246',
+          };
+        });
+      }
+
+      // Dibuja silueta de cámara fotográfica
+      function drawCameraGlyph(s) {
+        const w = s * 1.25;
+        const h = s * 0.85;
+        ctx.beginPath();
+        ctx.roundRect(-w / 2, -h / 2 + 2, w, h, 4);
+        ctx.stroke();
+
+        // Visor superior
+        ctx.beginPath();
+        ctx.roundRect(-w * 0.22, -h / 2 - 2, w * 0.44, 5, 2);
+        ctx.stroke();
+
+        // Lente central
+        ctx.beginPath();
+        ctx.arc(0, 2, h * 0.26, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      // Dibuja silueta de lente con anillos de enfoque
+      function drawLensGlyph(s) {
+        const r = s * 0.52;
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(0, 0, r * 0.62, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(0, 0, r * 0.22, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Dibuja silueta de diafragma hexagonal
+      function drawApertureGlyph(s) {
+        const r = s * 0.54;
+        ctx.beginPath();
+        for (let i = 0; i < 6; i++) {
+          const a = (Math.PI / 3) * i;
+          const px = Math.cos(a) * r;
+          const py = Math.sin(a) * r;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(0, 0, r * 0.35, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      // Dibuja silueta de claqueta de cine
+      function drawClapperGlyph(s) {
+        const w = s * 1.15;
+        const h = s * 0.85;
+        ctx.beginPath();
+        ctx.roundRect(-w / 2, -h / 2 + 4, w, h * 0.72, 3);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(-w / 2, -h / 2 + 4);
+        ctx.lineTo(w / 2, -h / 2 - 4);
+        ctx.lineTo(w / 2, -h / 2 + 4);
+        ctx.stroke();
+      }
+
+      function renderFrame() {
+        ctx.clearRect(0, 0, width, height);
+
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.phase += 0.02;
+          p.angle += p.spin;
+
+          if (p.x < -40) p.x = width + 40;
+          if (p.x > width + 40) p.x = -40;
+          if (p.y < -40) p.y = height + 40;
+          if (p.y > height + 40) p.y = -40;
+
+          const pulseAlpha = Math.max(0.08, p.alpha + Math.sin(p.phase) * 0.08);
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle);
+          ctx.shadowColor = `rgba(${p.color}, ${Math.min(0.85, pulseAlpha + 0.25)})`;
+          ctx.shadowBlur = p.glyphType === 'dot' ? 10 : 12;
+
+          if (p.glyphType === 'dot') {
+            ctx.fillStyle = `rgba(${p.color}, ${pulseAlpha})`;
+            ctx.beginPath();
+            ctx.arc(0, 0, p.size, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            ctx.strokeStyle = `rgba(${p.color}, ${pulseAlpha})`;
+            ctx.fillStyle = `rgba(${p.color}, ${pulseAlpha * 0.75})`;
+            ctx.lineWidth = 1.45;
+
+            if (p.glyphType === 'camera') drawCameraGlyph(p.size);
+            else if (p.glyphType === 'lens') drawLensGlyph(p.size);
+            else if (p.glyphType === 'aperture') drawApertureGlyph(p.size);
+            else if (p.glyphType === 'clapper') drawClapperGlyph(p.size);
+          }
+
+          ctx.restore();
+        }
+
+        requestAnimationFrame(renderFrame);
+      }
+
+      resizeCanvas();
+      createParticles();
+      requestAnimationFrame(renderFrame);
+
+      window.addEventListener('resize', () => {
+        resizeCanvas();
+        createParticles();
+      });
+    }
+
+    // Inicialización de eventos e interfaz
+    window.addEventListener('DOMContentLoaded', () => {
+      applyConfigToUI();
+      initAmbientParticles();
+
+      document.querySelectorAll('[data-selectable="true"]').forEach((el) => {
+        el.addEventListener('click', () => setActiveHubItem(el));
+      });
+
+      document.getElementById('open-catalog-btn')?.addEventListener('click', openCatalog);
+      document.getElementById('close-catalog-btn')?.addEventListener('click', closeCatalog);
+      document.getElementById('tab-institucional')?.addEventListener('click', () => setCatalogTab('institucional'));
+      document.getElementById('tab-eventos')?.addEventListener('click', () => setCatalogTab('eventos'));
+
+      document.getElementById('save-contact-btn')?.addEventListener('click', downloadVCard);
+
+      document.getElementById('open-settings-btn')?.addEventListener('click', openSettings);
+      document.getElementById('close-settings-btn')?.addEventListener('click', closeSettings);
+
+      document.getElementById('reset-settings-btn')?.addEventListener('click', () => {
+        hubConfig = { ...DEFAULT_CONFIG };
+        applyConfigToUI();
+        closeSettings();
+        showToast('Datos restablecidos');
+      });
+
+      document.getElementById('settings-form')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const phoneInput = document.getElementById('input-phone').value.trim();
+        const igInput = document.getElementById('input-instagram').value.trim();
+        const sloganInput = document.getElementById('input-slogan').value.trim();
+        const coverageInput = document.getElementById('input-coverage').value.trim();
+
+        const digits = phoneInput.replace(/\D/g, '');
+        if (digits) {
+          hubConfig.phoneRaw = digits;
+          hubConfig.phoneDisplay = phoneInput;
+        }
+        if (igInput) hubConfig.instagram = igInput.replace(/^@/, '');
+        if (sloganInput) hubConfig.slogan = sloganInput;
+        if (coverageInput) hubConfig.coverage = coverageInput;
+
+        applyConfigToUI();
+        closeSettings();
+        showToast('Cambios aplicados en tu hub');
+      });
+
+      document.getElementById('catalog-modal')?.addEventListener('click', (e) => {
+        if (e.target.id === 'catalog-modal') closeCatalog();
+      });
+      document.getElementById('settings-modal')?.addEventListener('click', (e) => {
+        if (e.target.id === 'settings-modal') closeSettings();
+      });
+    });
+  </script>
+</body>
+</html>
 <html lang="es" class="dark">
 <head>
   <meta charset="UTF-8" />
