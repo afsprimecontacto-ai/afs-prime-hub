@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 
+  <!-- Configuración de Tailwind y paleta de marca AFS PRIME -->
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -165,8 +166,10 @@
   </style>
 </head>
 <body class="ambient-backdrop relative min-h-screen w-full flex flex-col items-center justify-between px-4 py-7 sm:py-10 selection:bg-brand-red selection:text-white">
+  <!-- Lienzo de partículas y glifos audiovisuales de fondo -->
   <canvas id="ambient-canvas" aria-hidden="true"></canvas>
 
+  <!-- Contenido principal del hub -->
   <main class="relative z-10 w-full max-w-md mx-auto flex flex-col gap-5">
     <header class="text-center flex flex-col items-center gap-2.5 pt-1">
       <h1 class="animate-brand-motion text-4xl sm:text-5xl font-black tracking-tight text-white select-none">
@@ -176,10 +179,11 @@
         Te capturamos en tu mejor momento
       </p>
       <p class="text-xs text-zinc-400 max-w-xs leading-relaxed">
-        Elige un apartado para escribirnos, revisar paquetes o guardar nuestro contacto.
+        Especialistas en eventos sociales e imagen institucional. Elige un apartado para cotizar o guardar nuestro contacto.
       </p>
     </header>
 
+    <!-- Acciones principales de contacto y catálogo -->
     <section aria-label="Acciones principales" class="flex flex-col gap-3">
       <a
         id="whatsapp-link"
@@ -219,7 +223,7 @@
           </span>
           <div class="min-w-0">
             <p class="font-bold text-base leading-snug truncate">Catálogo de Precios</p>
-            <p class="card-subtitle text-xs text-zinc-400 truncate">Imagen institucional y cobertura de eventos</p>
+            <p class="card-subtitle text-xs text-zinc-400 truncate">Eventos sociales destacados e imagen institucional</p>
           </div>
         </div>
         <svg class="card-chevron w-5 h-5 text-zinc-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -254,6 +258,7 @@
       </a>
     </section>
 
+    <!-- Llamada directa y descarga de contacto vCard -->
     <section aria-label="Contacto rápido" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
       <a
         id="call-link"
@@ -276,26 +281,25 @@
         id="save-contact-btn"
         type="button"
         data-selectable="true"
-        class="hub-action-card rounded-2xl p-3.5 flex items-center gap-3 text-left w-full cursor-pointer"
+        class="hub-action-card rounded-2xl p-3.5 flex items-center justify-center gap-3 text-center w-full cursor-pointer"
       >
         <span class="card-icon-badge w-10 h-10 rounded-xl bg-white/10 border border-white/10 text-zinc-100 flex items-center justify-center shrink-0">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
           </svg>
         </span>
-        <div class="min-w-0">
-          <p class="font-semibold text-sm leading-tight truncate">Guardar contacto</p>
-        </div>
+        <span class="font-semibold text-sm leading-tight">Guardar contacto</span>
       </button>
     </section>
   </main>
 
-  <footer class="relative z-10 w-full max-w-md mx-auto pt-8 text-center">
-    <p id="coverage-footer" class="text-[11px] text-zinc-500">
-      AFS PRIME · Cobertura a domicilio y locaciones
+  <footer class="relative z-10 w-full max-w-md mx-auto pt-8 text-center flex flex-col items-center gap-1">
+    <p id="coverage-note-footer" class="text-[11px] text-zinc-400/90">
+      Cubrimos y estamos en todos lados · AFS PRIME
     </p>
   </footer>
 
+  <!-- Modal del catálogo de paquetes -->
   <div
     id="catalog-modal"
     class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md"
@@ -307,7 +311,7 @@
       <div class="flex items-center justify-between px-5 py-4 border-b border-white/10">
         <div>
           <h2 id="catalog-title" class="text-lg font-extrabold text-white">Catálogo de Precios</h2>
-          <p class="text-xs text-zinc-400">Precios orientativos sujetos a ubicación y duración</p>
+          <p id="catalog-subtitle" class="text-xs text-zinc-400">Pueden variar según qué tan lejos sea y cuánto dure</p>
         </div>
         <button
           id="close-catalog-btn"
@@ -321,20 +325,21 @@
         </button>
       </div>
 
+      <!-- Pestañas de categorías del catálogo -->
       <div class="grid grid-cols-2 gap-2 p-4 pb-2">
-        <button
-          id="tab-institucional"
-          type="button"
-          class="catalog-tab is-active rounded-xl py-2.5 px-3 text-xs sm:text-sm font-bold border border-white/10 transition cursor-pointer"
-        >
-          Imagen Institucional
-        </button>
         <button
           id="tab-eventos"
           type="button"
+          class="catalog-tab is-active rounded-xl py-2.5 px-3 text-xs sm:text-sm font-bold border border-white/10 transition cursor-pointer"
+        >
+          ★ Eventos Sociales
+        </button>
+        <button
+          id="tab-institucional"
+          type="button"
           class="catalog-tab rounded-xl py-2.5 px-3 text-xs sm:text-sm font-bold bg-white/5 text-zinc-300 border border-white/10 transition cursor-pointer"
         >
-          Eventos Sociales
+          🏛 Imagen Institucional
         </button>
       </div>
 
@@ -342,6 +347,7 @@
     </div>
   </div>
 
+  <!-- Modal de configuración rápida de datos -->
   <div
     id="settings-modal"
     class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md"
@@ -403,6 +409,7 @@
     </div>
   </div>
 
+  <!-- Notificación flotante tipo toast -->
   <div
     id="toast-banner"
     class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 rounded-full bg-zinc-900/95 border border-brand-red/50 px-4 py-2.5 text-xs font-semibold text-white shadow-xl"
@@ -414,6 +421,7 @@
   </div>
 
   <script>
+    // Datos base de contacto y marca
     const DEFAULT_CONFIG = {
       brandName: 'AFS PRIME',
       slogan: 'Te capturamos en tu mejor momento',
@@ -421,36 +429,14 @@
       phoneDisplay: '+52 55 2573 3135',
       instagram: 'afs_prime',
       instagramUrl: 'https://www.instagram.com/afs_prime?utm_source=ig_web_button_share_sheet&avpt=ZDNlZDc0MzIxNw==',
-      coverage: 'Cobertura a domicilio y locaciones',
+      coverage: 'Cubrimos y estamos en todos lados',
       email: '',
     };
 
     let hubConfig = { ...DEFAULT_CONFIG };
 
+    // Paquetes por categoría: Eventos Sociales e Imagen Institucional
     const CATALOG_PACKAGES = {
-      institucional: [
-        {
-          name: 'AFS PRESENCIA',
-          badge: '',
-          price: '$3,000 / mensual',
-          summary: 'Administración de redes sociales, diseño y publicación de contenido, fotografía y video cuando sea necesario, cobertura de actividades escolares pequeñas, edición de fotografías, reels y videos para redes, planeación del contenido y mantenimiento de identidad visual.',
-          waText: 'Hola AFS PRIME, me gustaría solicitar información sobre el paquete institucional AFS PRESENCIA ($3,000/mensual).',
-        },
-        {
-          name: 'AFS INSTITUCIONAL',
-          badge: 'El más popular',
-          price: '$4,500 / mensual',
-          summary: 'Gestión de redes, creación de contenido, fotografía, video, cobertura de convivios y actividades escolares, reels, historias, edición de foto y video, diseño de publicaciones, planeación mensual y trabajo en conjunto con alumnos.',
-          waText: 'Hola AFS PRIME, me gustaría solicitar información sobre el paquete AFS INSTITUCIONAL ($4,500/mensual).',
-        },
-        {
-          name: 'AFS INSTITUCIONAL PRO',
-          badge: '',
-          price: '$6,000 / mensual',
-          summary: 'Todo lo del paquete Institucional, mayor producción audiovisual, cobertura de eventos importantes, mayor cantidad de video, contenido vertical, sesiones fotográficas institucionales, tomas especiales, planeación de campañas, contenido para fechas importantes y mayor disponibilidad durante el mes.',
-          waText: 'Hola AFS PRIME, me gustaría solicitar información sobre el paquete AFS INSTITUCIONAL PRO ($6,000/mensual).',
-        },
-      ],
       eventos: [
         {
           name: 'AFS PIONERO',
@@ -474,18 +460,57 @@
           waText: 'Hola AFS PRIME, me gustaría cotizar el paquete de eventos sociales AFS PREMIUM ($8,500).',
         },
       ],
+      institucional: [
+        {
+          name: 'AFS PRESENCIA',
+          badge: '',
+          price: '$3,000 / mensual',
+          summary: 'Administración de redes sociales, diseño y publicación de contenido, fotografía y video cuando sea necesario, cobertura de actividades escolares pequeñas, edición de fotografías, reels y videos para redes, planeación del contenido y mantenimiento de identidad visual.',
+          waText: 'Hola AFS PRIME, me gustaría solicitar información sobre el paquete institucional AFS PRESENCIA ($3,000/mensual).',
+        },
+        {
+          name: 'AFS INSTITUCIONAL',
+          badge: 'El más popular',
+          price: '$4,500 / mensual',
+          summary: 'Gestión de redes, creación de contenido, fotografía, video, cobertura de convivios y actividades escolares, reels, historias, edición de foto y video, diseño de publicaciones, planeación mensual y trabajo en conjunto con alumnos.',
+          waText: 'Hola AFS PRIME, me gustaría solicitar información sobre el paquete institucional AFS INSTITUCIONAL ($4,500/mensual).',
+        },
+        {
+          name: 'AFS INSTITUCIONAL PRO',
+          badge: '',
+          price: '$6,000 / mensual',
+          summary: 'Todo lo del paquete Institucional, mayor producción audiovisual, cobertura de eventos importantes, mayor cantidad de video, contenido vertical, sesiones fotográficas institucionales, tomas especiales, planeación de campañas, contenido para fechas importantes y mayor disponibilidad durante el mes.',
+          waText: 'Hola AFS PRIME, me gustaría solicitar información sobre el paquete institucional AFS INSTITUCIONAL PRO ($6,000/mensual).',
+        },
+      ],
     };
 
+    // Notas y reglas no escritas por categoría
+    const SOCIAL_OVERTIME_NOTE = 'Horas extra: +$200 MXN por hora pasando la hora acordada.';
+    const SOCIAL_EVENTS_FOOD_NOTE = 'Regla no escrita: acuérdate de darnos de comer, porfa.';
+    const INSTITUTIONAL_SUBTITLE_NOTE = 'Cualquier grabación o extra adicional al plan mensual lo acordamos antes para que todo sea claro.';
+    const INSTITUTIONAL_GROWTH_NOTE = 'Regla no escrita: cada mes crecemos juntos, con calma y buen ánimo.';
+
+    /**
+     * Muestra un mensaje breve en la parte inferior de la pantalla.
+     */
     function showToast(message) {
-      const toast = document.getElementById('toast-banner');
-      const label = document.getElementById('toast-message');
-      if (!toast || !label) return;
-      label.textContent = message;
-      toast.classList.remove('toast-visible');
-      void toast.offsetWidth;
-      toast.classList.add('toast-visible');
+      try {
+        const toast = document.getElementById('toast-banner');
+        const label = document.getElementById('toast-message');
+        if (!toast || !label) return;
+        label.textContent = message;
+        toast.classList.remove('toast-visible');
+        void toast.offsetWidth;
+        toast.classList.add('toast-visible');
+      } catch (err) {
+        console.error('Error al mostrar notificación:', err);
+      }
     }
 
+    /**
+     * Resalta visualmente la tarjeta seleccionada en el hub.
+     */
     function setActiveHubItem(selectedEl) {
       if (!selectedEl) return;
       const cards = document.querySelectorAll('[data-selectable="true"]');
@@ -493,28 +518,30 @@
       selectedEl.classList.add('is-selected');
     }
 
+    /**
+     * Sincroniza los datos configurados con los enlaces y textos visibles.
+     */
     function applyConfigToUI() {
       try {
         const cleanDigits = (hubConfig.phoneRaw || '').replace(/\D/g, '') || '5215525733135';
         const cleanIg = (hubConfig.instagram || 'afs_prime').replace(/^@/, '').trim() || 'afs_prime';
         const igProfileUrl = hubConfig.instagramUrl || `https://www.instagram.com/${encodeURIComponent(cleanIg)}`;
+        const coverageText = hubConfig.coverage || DEFAULT_CONFIG.coverage;
 
         const sloganEl = document.getElementById('brand-slogan');
         const igLink = document.getElementById('instagram-link');
         const igLabel = document.getElementById('instagram-handle-label');
         const callLink = document.getElementById('call-link');
         const phoneDisplayEl = document.getElementById('phone-display');
-        const coverageEl = document.getElementById('coverage-footer');
         const waLink = document.getElementById('whatsapp-link');
+        const footerCoverageEl = document.getElementById('coverage-note-footer');
 
         if (sloganEl) sloganEl.textContent = hubConfig.slogan || DEFAULT_CONFIG.slogan;
         if (igLink) igLink.href = igProfileUrl;
         if (igLabel) igLabel.textContent = `@${cleanIg} · Portafolio y recientes`;
         if (callLink) callLink.href = `tel:+${cleanDigits}`;
         if (phoneDisplayEl) phoneDisplayEl.textContent = hubConfig.phoneDisplay || `+${cleanDigits}`;
-        if (coverageEl) {
-          coverageEl.textContent = `${hubConfig.brandName} · ${hubConfig.coverage || DEFAULT_CONFIG.coverage}`;
-        }
+        if (footerCoverageEl) footerCoverageEl.textContent = `${coverageText} · ${hubConfig.brandName || DEFAULT_CONFIG.brandName}`;
         if (waLink) {
           const msg = encodeURIComponent('Hola AFS PRIME, me gustaría solicitar información y cotización.');
           waLink.href = `https://wa.me/${cleanDigits}?text=${msg}`;
@@ -524,6 +551,9 @@
       }
     }
 
+    /**
+     * Genera y descarga un archivo vCard (.vcf) con los datos de AFS PRIME.
+     */
     function downloadVCard() {
       try {
         const cleanDigits = (hubConfig.phoneRaw || '').replace(/\D/g, '');
@@ -560,52 +590,72 @@
       }
     }
 
+    /**
+     * Renderiza las tarjetas de paquetes y notas de la categoría seleccionada.
+     */
     function renderCatalogCategory(category) {
-      const listEl = document.getElementById('catalog-list');
-      if (!listEl) return;
-      const items = CATALOG_PACKAGES[category] || CATALOG_PACKAGES.institucional;
-      const cleanDigits = (hubConfig.phoneRaw || '5215525733135').replace(/\D/g, '');
+      try {
+        const listEl = document.getElementById('catalog-list');
+        if (!listEl) return;
+        const items = CATALOG_PACKAGES[category] || CATALOG_PACKAGES.eventos;
+        const cleanDigits = (hubConfig.phoneRaw || '5215525733135').replace(/\D/g, '');
 
-      listEl.innerHTML = items
-        .map((pkg) => {
-          const waHref = `https://wa.me/${cleanDigits}?text=${encodeURIComponent(pkg.waText)}`;
-          const badgeHtml = pkg.badge
-            ? `<span class="inline-block w-fit rounded-full bg-brand-red px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white mb-1">${pkg.badge}</span>`
-            : '';
-          return `
-            <article class="rounded-2xl bg-white/[0.03] border border-white/10 p-4 flex flex-col gap-2">
-              ${badgeHtml}
-              <div class="flex items-start justify-between gap-3">
-                <h3 class="font-bold text-sm sm:text-base text-white leading-snug">${pkg.name}</h3>
-                <span class="shrink-0 rounded-lg bg-brand-red/15 border border-brand-red/30 px-2.5 py-1 text-xs font-extrabold text-brand-red">
-                  ${pkg.price}
-                </span>
+        const cardsHtml = items
+          .map((pkg) => {
+            const waHref = `https://wa.me/${cleanDigits}?text=${encodeURIComponent(pkg.waText)}`;
+            const badgeHtml = pkg.badge
+              ? `<span class="inline-block w-fit rounded-full bg-brand-red px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white mb-1">${pkg.badge}</span>`
+              : '';
+            return `
+              <article class="rounded-2xl bg-white/[0.03] border border-white/10 p-4 flex flex-col gap-2">
+                ${badgeHtml}
+                <div class="flex items-start justify-between gap-3">
+                  <h3 class="font-bold text-sm sm:text-base text-white leading-snug">${pkg.name}</h3>
+                  <span class="shrink-0 rounded-lg bg-brand-red/15 border border-brand-red/30 px-2.5 py-1 text-xs font-extrabold text-brand-red">
+                    ${pkg.price}
+                  </span>
+                </div>
+                <p class="text-xs text-zinc-400 leading-relaxed">${pkg.summary}</p>
+                <div class="pt-1">
+                  <a
+                    href="${waHref}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 rounded-xl bg-white/10 hover:bg-brand-red text-white text-xs font-semibold px-3.5 py-2 transition"
+                  >
+                    <span>Cotizar este paquete</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
+                  </a>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+
+        const footerNotesHtml =
+          category === 'eventos'
+            ? `
+              <div class="rounded-2xl bg-brand-red/10 border border-brand-red/30 px-3.5 py-2.5 text-center">
+                <p class="text-xs font-semibold text-white">${SOCIAL_OVERTIME_NOTE}</p>
               </div>
-              <p class="text-xs text-zinc-400 leading-relaxed">${pkg.summary}</p>
-              <div class="pt-1">
-                <a
-                  href="${waHref}"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center gap-1.5 rounded-xl bg-white/10 hover:bg-brand-red text-white text-xs font-semibold px-3.5 py-2 transition"
-                >
-                  <span>Cotizar este paquete</span>
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                  </svg>
-                </a>
-              </div>
-            </article>
-          `;
-        })
-        .join('');
+              <p class="text-[11px] text-zinc-400 italic text-center pt-1 pb-1">${SOCIAL_EVENTS_FOOD_NOTE}</p>
+            `
+            : category === 'institucional'
+              ? `<p class="text-[11px] text-zinc-400 italic text-center pt-1 pb-1">${INSTITUTIONAL_GROWTH_NOTE}</p>`
+              : '';
+
+        listEl.innerHTML = cardsHtml + footerNotesHtml;
+      } catch (err) {
+        console.error('Error al renderizar el catálogo:', err);
+      }
     }
 
     function openCatalog() {
       const modal = document.getElementById('catalog-modal');
       if (!modal) return;
-      renderCatalogCategory('institucional');
-      setCatalogTab('institucional');
+      setCatalogTab('eventos');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
     }
@@ -620,18 +670,21 @@
     function setCatalogTab(tabKey) {
       const tabInst = document.getElementById('tab-institucional');
       const tabEv = document.getElementById('tab-eventos');
+      const subtitleEl = document.getElementById('catalog-subtitle');
       if (!tabInst || !tabEv) return;
 
-      if (tabKey === 'institucional') {
-        tabInst.classList.add('is-active');
-        tabInst.classList.remove('bg-white/5', 'text-zinc-300');
-        tabEv.classList.remove('is-active');
-        tabEv.classList.add('bg-white/5', 'text-zinc-300');
-      } else {
+      if (tabKey === 'eventos') {
         tabEv.classList.add('is-active');
         tabEv.classList.remove('bg-white/5', 'text-zinc-300');
         tabInst.classList.remove('is-active');
         tabInst.classList.add('bg-white/5', 'text-zinc-300');
+        if (subtitleEl) subtitleEl.textContent = 'Pueden variar según qué tan lejos sea y cuánto dure';
+      } else {
+        tabInst.classList.add('is-active');
+        tabInst.classList.remove('bg-white/5', 'text-zinc-300');
+        tabEv.classList.remove('is-active');
+        tabEv.classList.add('bg-white/5', 'text-zinc-300');
+        if (subtitleEl) subtitleEl.textContent = INSTITUTIONAL_SUBTITLE_NOTE;
       }
       renderCatalogCategory(tabKey);
     }
@@ -654,172 +707,179 @@
       modal.classList.remove('flex');
     }
 
+    /**
+     * Inicializa y anima partículas y glifos fotográficos/audiovisuales en canvas.
+     */
     function initAmbientParticles() {
-      const canvas = document.getElementById('ambient-canvas');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      if (!ctx) return;
+      try {
+        const canvas = document.getElementById('ambient-canvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
 
-      let width = 0;
-      let height = 0;
-      let particles = [];
+        let width = 0;
+        let height = 0;
+        let particles = [];
 
-      const GLYPH_TYPES = ['dot', 'camera', 'lens', 'aperture', 'clapper'];
+        const GLYPH_TYPES = ['dot', 'camera', 'lens', 'aperture', 'clapper'];
 
-      function resizeCanvas() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        width = window.innerWidth;
-        height = window.innerHeight;
-        canvas.width = Math.floor(width * dpr);
-        canvas.height = Math.floor(height * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      }
-
-      function createParticles() {
-        const isSmallScreen = width < 640;
-        const total = isSmallScreen ? 44 : 68;
-        particles = Array.from({ length: total }, (_, idx) => {
-          const isGlyph = idx % 3 === 0;
-          const glyphType = isGlyph
-            ? GLYPH_TYPES[1 + (idx % (GLYPH_TYPES.length - 1))]
-            : 'dot';
-          const isRed = idx % 4 !== 0;
-
-          return {
-            x: Math.random() * width,
-            y: Math.random() * height,
-            vx: (Math.random() - 0.5) * 0.42,
-            vy: (Math.random() - 0.5) * 0.42 - 0.08,
-            size: isGlyph
-              ? (isSmallScreen ? 15 : 18) + Math.random() * 10
-              : 2.2 + Math.random() * 3.4,
-            alpha: isGlyph
-              ? 0.24 + Math.random() * 0.22
-              : 0.35 + Math.random() * 0.4,
-            phase: Math.random() * Math.PI * 2,
-            spin: (Math.random() - 0.5) * 0.006,
-            angle: (Math.random() - 0.5) * 0.35,
-            glyphType,
-            color: isRed ? '255, 42, 59' : '244, 244, 246',
-          };
-        });
-      }
-
-      function drawCameraGlyph(s) {
-        const w = s * 1.25;
-        const h = s * 0.85;
-        ctx.beginPath();
-        ctx.roundRect(-w / 2, -h / 2 + 2, w, h, 4);
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.roundRect(-w * 0.22, -h / 2 - 2, w * 0.44, 5, 2);
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.arc(0, 2, h * 0.26, 0, Math.PI * 2);
-        ctx.stroke();
-      }
-
-      function drawLensGlyph(s) {
-        const r = s * 0.52;
-        ctx.beginPath();
-        ctx.arc(0, 0, r, 0, Math.PI * 2);
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.arc(0, 0, r * 0.62, 0, Math.PI * 2);
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.arc(0, 0, r * 0.22, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      function drawApertureGlyph(s) {
-        const r = s * 0.54;
-        ctx.beginPath();
-        for (let i = 0; i < 6; i++) {
-          const a = (Math.PI / 3) * i;
-          const px = Math.cos(a) * r;
-          const py = Math.sin(a) * r;
-          if (i === 0) ctx.moveTo(px, py);
-          else ctx.lineTo(px, py);
+        function resizeCanvas() {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          width = window.innerWidth;
+          height = window.innerHeight;
+          canvas.width = Math.floor(width * dpr);
+          canvas.height = Math.floor(height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         }
-        ctx.closePath();
-        ctx.stroke();
 
-        ctx.beginPath();
-        ctx.arc(0, 0, r * 0.35, 0, Math.PI * 2);
-        ctx.stroke();
-      }
+        function createParticles() {
+          const isSmallScreen = width < 640;
+          const total = isSmallScreen ? 44 : 68;
+          particles = Array.from({ length: total }, (_, idx) => {
+            const isGlyph = idx % 3 === 0;
+            const glyphType = isGlyph
+              ? GLYPH_TYPES[1 + (idx % (GLYPH_TYPES.length - 1))]
+              : 'dot';
+            const isRed = idx % 4 !== 0;
 
-      function drawClapperGlyph(s) {
-        const w = s * 1.15;
-        const h = s * 0.85;
-        ctx.beginPath();
-        ctx.roundRect(-w / 2, -h / 2 + 4, w, h * 0.72, 3);
-        ctx.stroke();
+            return {
+              x: Math.random() * width,
+              y: Math.random() * height,
+              vx: (Math.random() - 0.5) * 0.42,
+              vy: (Math.random() - 0.5) * 0.42 - 0.08,
+              size: isGlyph
+                ? (isSmallScreen ? 15 : 18) + Math.random() * 10
+                : 2.2 + Math.random() * 3.4,
+              alpha: isGlyph
+                ? 0.24 + Math.random() * 0.22
+                : 0.35 + Math.random() * 0.4,
+              phase: Math.random() * Math.PI * 2,
+              spin: (Math.random() - 0.5) * 0.006,
+              angle: (Math.random() - 0.5) * 0.35,
+              glyphType,
+              color: isRed ? '255, 42, 59' : '244, 244, 246',
+            };
+          });
+        }
 
-        ctx.beginPath();
-        ctx.moveTo(-w / 2, -h / 2 + 4);
-        ctx.lineTo(w / 2, -h / 2 - 4);
-        ctx.lineTo(w / 2, -h / 2 + 4);
-        ctx.stroke();
-      }
+        function drawCameraGlyph(s) {
+          const w = s * 1.25;
+          const h = s * 0.85;
+          ctx.beginPath();
+          ctx.roundRect(-w / 2, -h / 2 + 2, w, h, 4);
+          ctx.stroke();
 
-      function renderFrame() {
-        ctx.clearRect(0, 0, width, height);
+          ctx.beginPath();
+          ctx.roundRect(-w * 0.22, -h / 2 - 2, w * 0.44, 5, 2);
+          ctx.stroke();
 
-        for (const p of particles) {
-          p.x += p.vx;
-          p.y += p.vy;
-          p.phase += 0.02;
-          p.angle += p.spin;
+          ctx.beginPath();
+          ctx.arc(0, 2, h * 0.26, 0, Math.PI * 2);
+          ctx.stroke();
+        }
 
-          if (p.x < -40) p.x = width + 40;
-          if (p.x > width + 40) p.x = -40;
-          if (p.y < -40) p.y = height + 40;
-          if (p.y > height + 40) p.y = -40;
+        function drawLensGlyph(s) {
+          const r = s * 0.52;
+          ctx.beginPath();
+          ctx.arc(0, 0, r, 0, Math.PI * 2);
+          ctx.stroke();
 
-          const pulseAlpha = Math.max(0.08, p.alpha + Math.sin(p.phase) * 0.08);
+          ctx.beginPath();
+          ctx.arc(0, 0, r * 0.62, 0, Math.PI * 2);
+          ctx.stroke();
 
-          ctx.save();
-          ctx.translate(p.x, p.y);
-          ctx.rotate(p.angle);
-          ctx.shadowColor = `rgba(${p.color}, ${Math.min(0.85, pulseAlpha + 0.25)})`;
-          ctx.shadowBlur = p.glyphType === 'dot' ? 10 : 12;
+          ctx.beginPath();
+          ctx.arc(0, 0, r * 0.22, 0, Math.PI * 2);
+          ctx.fill();
+        }
 
-          if (p.glyphType === 'dot') {
-            ctx.fillStyle = `rgba(${p.color}, ${pulseAlpha})`;
-            ctx.beginPath();
-            ctx.arc(0, 0, p.size, 0, Math.PI * 2);
-            ctx.fill();
-          } else {
-            ctx.strokeStyle = `rgba(${p.color}, ${pulseAlpha})`;
-            ctx.fillStyle = `rgba(${p.color}, ${pulseAlpha * 0.75})`;
-            ctx.lineWidth = 1.45;
+        function drawApertureGlyph(s) {
+          const r = s * 0.54;
+          ctx.beginPath();
+          for (let i = 0; i < 6; i++) {
+            const a = (Math.PI / 3) * i;
+            const px = Math.cos(a) * r;
+            const py = Math.sin(a) * r;
+            if (i === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+          ctx.stroke();
 
-            if (p.glyphType === 'camera') drawCameraGlyph(p.size);
-            else if (p.glyphType === 'lens') drawLensGlyph(p.size);
-            else if (p.glyphType === 'aperture') drawApertureGlyph(p.size);
-            else if (p.glyphType === 'clapper') drawClapperGlyph(p.size);
+          ctx.beginPath();
+          ctx.arc(0, 0, r * 0.35, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        function drawClapperGlyph(s) {
+          const w = s * 1.15;
+          const h = s * 0.85;
+          ctx.beginPath();
+          ctx.roundRect(-w / 2, -h / 2 + 4, w, h * 0.72, 3);
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(-w / 2, -h / 2 + 4);
+          ctx.lineTo(w / 2, -h / 2 - 4);
+          ctx.lineTo(w / 2, -h / 2 + 4);
+          ctx.stroke();
+        }
+
+        function renderFrame() {
+          ctx.clearRect(0, 0, width, height);
+
+          for (const p of particles) {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.phase += 0.02;
+            p.angle += p.spin;
+
+            if (p.x < -40) p.x = width + 40;
+            if (p.x > width + 40) p.x = -40;
+            if (p.y < -40) p.y = height + 40;
+            if (p.y > height + 40) p.y = -40;
+
+            const pulseAlpha = Math.max(0.08, p.alpha + Math.sin(p.phase) * 0.08);
+
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.angle);
+            ctx.shadowColor = `rgba(${p.color}, ${Math.min(0.85, pulseAlpha + 0.25)})`;
+            ctx.shadowBlur = p.glyphType === 'dot' ? 10 : 12;
+
+            if (p.glyphType === 'dot') {
+              ctx.fillStyle = `rgba(${p.color}, ${pulseAlpha})`;
+              ctx.beginPath();
+              ctx.arc(0, 0, p.size, 0, Math.PI * 2);
+              ctx.fill();
+            } else {
+              ctx.strokeStyle = `rgba(${p.color}, ${pulseAlpha})`;
+              ctx.fillStyle = `rgba(${p.color}, ${pulseAlpha * 0.75})`;
+              ctx.lineWidth = 1.45;
+
+              if (p.glyphType === 'camera') drawCameraGlyph(p.size);
+              else if (p.glyphType === 'lens') drawLensGlyph(p.size);
+              else if (p.glyphType === 'aperture') drawApertureGlyph(p.size);
+              else if (p.glyphType === 'clapper') drawClapperGlyph(p.size);
+            }
+
+            ctx.restore();
           }
 
-          ctx.restore();
+          requestAnimationFrame(renderFrame);
         }
 
-        requestAnimationFrame(renderFrame);
-      }
-
-      resizeCanvas();
-      createParticles();
-      requestAnimationFrame(renderFrame);
-
-      window.addEventListener('resize', () => {
         resizeCanvas();
         createParticles();
-      });
+        requestAnimationFrame(renderFrame);
+
+        window.addEventListener('resize', () => {
+          resizeCanvas();
+          createParticles();
+        });
+      } catch (err) {
+        console.error('Error al iniciar partículas de fondo:', err);
+      }
     }
 
     window.addEventListener('DOMContentLoaded', () => {
